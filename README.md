@@ -65,10 +65,12 @@ npm run test:mysql
 
 The test connects to MySQL and verifies it can read the seeded customer row.
 
-The GitHub Actions workflow runs type-checking and this MySQL smoke test on
-pushes, pull requests, and manual dispatches. It starts a temporary MySQL
-service, initializes it with `demo_shop_setup.sql`, and uploads the JUnit test
-report as a workflow artifact. It does not deploy the application.
+The GitHub Actions workflow runs type-checking, the complete Playwright BDD
+suite across the feature files, and this MySQL smoke test on pushes, pull
+requests, and manual dispatches. It installs Firefox, starts a temporary MySQL
+service, initializes it with `demo_shop_setup.sql`, and uploads the JUnit
+results and BDD HTML report as workflow artifacts. It does not deploy the
+application.
 
 ## Framework map
 
