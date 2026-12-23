@@ -1,0 +1,27 @@
+{
+  "name": "automation-exercise-playwright-bdd",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright-BDD test framework for Automation Exercise",
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run test:bdd:automation-exercise",
+    "test:automation-exercise": "npm run test:bdd:automation-exercise",
+    "test:bdd": "bddgen --config playwright.bdd.config.ts && playwright test --config playwright.bdd.config.ts",
+    "test:bdd:api": "bddgen --config playwright.bdd.config.ts && playwright test --config playwright.bdd.config.ts --grep @api",
+    "test:bdd:automation-exercise": "bddgen --config playwright.bdd.config.ts && playwright test --config playwright.bdd.config.ts --grep @automation-exercise",
+    "test:bdd:auth": "bddgen --config playwright.bdd.config.ts && playwright test --config playwright.bdd.config.ts --grep @qa-labs-auth",
+    "test:mysql": "playwright test --config playwright.mysql.config.ts",
+    "test:bdd:smoke": "bddgen --config playwright.bdd.config.ts && playwright test --config playwright.bdd.config.ts --grep \"@test-case-01|@test-case-07|@test-case-09|@test-case-18|@test-case-25\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
+    "mysql2": "^3.27.0",
+    "playwright": "^1.65.2",
+    "playwright-bdd": "^9.2.1",
+    "typescript": "^7.0.2"
+  }
+}
