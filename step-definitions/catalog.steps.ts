@@ -150,7 +150,7 @@ Then("verify their prices, quantity and total price", async function (
   const cartTable = this.page.locator("#cart_info_table");
   await expect(cartTable).toContainText("Rs.");
   await expect(cartTable.locator(".cart_quantity")).toHaveCount(2);
-  await expect(cartTable.locator(".cart_quantity")).toContainText("1");
+  await expect(cartTable.locator(".cart_quantity")).toHaveText(["1", "1"]);
 });
 
 Then(
