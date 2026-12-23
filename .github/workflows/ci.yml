@@ -2,7 +2,11 @@ name: CI
 
 on:
   push:
+    branches:
+      - main
   pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -57,6 +61,7 @@ jobs:
         run: npm run test:bdd
 
       - name: Run MySQL Playwright smoke test
+        if: ${{ !cancelled() }}
         run: npm run test:mysql
 
       - name: Upload Playwright test reports
